@@ -1,0 +1,83 @@
+/* bengoddard.me style settings.
+   Every color, font, size and spacing value lives here. Pages use the variables, never raw values.
+   Design source: "Writer and builder, at night" (homepage mockups round 2, picked 2026-12-01). */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Mono:wght@700&display=swap");
+
+:root {
+  /* Fonts */
+  --font-heading: "Newsreader", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-code: "Space Mono", ui-monospace, monospace;
+
+  /* Text sizes (fluid between phone and desktop) */
+  --size-small: 0.875rem;
+  --size-body: 1.0625rem;
+  --size-h3: 1.15rem;
+  --size-h2: 1.6rem;
+  --size-h1: clamp(1.8rem, 4vw, 2.8rem);
+  --size-side: clamp(1.2rem, 4.5vw, 3rem);
+  --line-body: 1.65;
+  --line-heading: 1.2;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Layout */
+  --width-text: 62ch;
+  --width-page: 1040px;
+  --radius: 12px;
+  --radius-small: 6px;
+  --card-shadow-offset: 5px;
+
+  /* Colors: dark is the default look */
+  --bg: #151513;
+  --surface: #1c1c1a;
+  --text: #e9e6df;
+  --muted: #a5a096;
+  --line: #34332f;
+  --line-strong: #66625a;
+  --builder: #5eead4;
+  --accent-red: #f0443a;
+  --accent-gold: #f5b84a;
+  --accent-teal: #12a594;
+  --accent-blue: #4353ff;
+  --button-bg: #e9e6df;
+  --button-text: #151513;
+  --focus: #f5b84a;
+  color-scheme: dark;
+}
+
+/* Light version: same layout, warm paper colors, accents darkened to stay readable */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --text: #1c1b18;
+    --muted: #5f5b53;
+    --line: #ddd7ca;
+    --line-strong: #8a8478;
+    --builder: #0f7a6c;
+    --accent-red: #c8352c;
+    --accent-teal: #0f8a7b;
+    --accent-blue: #3a46d6;
+    --button-bg: #1c1b18;
+    --button-text: #f6f3ec;
+    --focus: #3a46d6;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f6f3ec; --surface: #ffffff; --text: #1c1b18; --muted: #5f5b53;
+  --line: #ddd7ca; --line-strong: #8a8478; --builder: #0f7a6c;
+  --accent-red: #c8352c; --accent-teal: #0f8a7b; --accent-blue: #3a46d6;
+  --button-bg: #1c1b18; --button-text: #f6f3ec; --focus: #3a46d6;
+  color-scheme: light;
+}
