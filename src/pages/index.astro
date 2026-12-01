@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <div class="hero">
+    <div class="split">
+      <div class="side writer">writer</div>
+      <div class="blob"><div class="portrait" role="img" aria-label="Portrait of Ben Goddard"></div></div>
+      <div class="side builder">&lt;builder&gt;</div>
+    </div>
+    <h1>Ben Goddard</h1>
+    <p class="role">Documentation Engineer</p>
+    <p>I build the systems that produce documentation. Open to remote Documentation Engineer roles.</p>
+    <p class="actions"><a class="btn primary" href="#work">See my work</a> <a class="btn" href="https://www.linkedin.com/in/bengoddard">Contact me</a></p>
+  </div>
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="cards">
+      {work.map((w) => (
+        <article class="card">
+          <h3>{w.data.title}</h3>
+          <p>{w.data.summary}</p>
+          <p class="num">{w.data.proof}</p>
+          <a href={w.data.link}>See the work</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="now">
+    <h2>Now</h2>
+    <p>Right now I’m building open tools for directing AI to write and check documentation, and writing about what works and what doesn’t. Open to remote Documentation Engineer roles.</p>
+  </section>
+</Base>

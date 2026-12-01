@@ -1,0 +1,33 @@
+---
+// Shared page frame: skip link, header, footer. Every page uses this.
+import "../styles/tokens.css";
+import "../styles/site.css";
+const { title = "Ben Goddard, Documentation Engineer" } = Astro.props;
+const resume = "https://bengoddard.me/Benjamin-Goddard-Resume.pdf";
+const linkedin = "https://www.linkedin.com/in/bengoddard";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="name" href="/">Ben Goddard</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href={resume}>Résumé</a>
+      <a href={linkedin}>Contact</a>
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <a href={resume}>Résumé</a>
+    <a href={linkedin}>LinkedIn</a>
+    <a href="https://github.com/darthrootbeer">GitHub</a>
+  </footer>
+</body>
+</html>
